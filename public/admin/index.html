@@ -229,7 +229,7 @@ $('#list').addEventListener('click', (e) => {
 // ---------- detail ----------
 function qrSrc(slug, extra = {}) {
   const q = new URLSearchParams({ size: $('#qrSize')?.value || 1024, fg: ($('#qrFg')?.value || '#000000').slice(1), bg: ($('#qrBg')?.value || '#ffffff').slice(1), ecc: $('#qrEcc')?.value || 'M', ...extra });
-  return `/api/links/${encodeURIComponent(slug)}/qr.${extra.format || 'png'}?${q}`;
+  return `/api/links/${encodeURIComponent(slug)}/qr.svg?${q}`;
 }
 
 async function openDetail(slug, days = 30) {
@@ -285,30 +285,30 @@ async function openDetail(slug, days = 30) {
           <div><label>Error correction</label><select id="qrEcc"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div>
         </div>
         <div style="display:flex;gap:8px">
-          <a class="btn" id="dlPng">Download PNG</a>
+          <button type="button" id="dlPng">Download PNG</button>
           <a class="btn ghost" id="dlSvg">Download SVG</a>
         </div>
       </div>
     </div>
 
     <div class="breakdowns">
-      ${[['Devices', d.devices], ['Browsers', d.browsers], ['Operating systems', d.os], ['Countries', d.countries], ['Referrers', d.referrers]]
+      ${[['Devices', d.devices], ['Browsers', d.browsers], ['Operating systems', d.os], ['Countries', d.countries], ['Cities', d.cities], ['Referrers', d.referrers]]
         .map(([h, rows]) => `<div><h3>${h}</h3>${bars(rows)}</div>`).join('')}
     </div>
 
     <h3 style="font-size:13px;color:var(--muted);font-weight:500;margin:24px 0 6px">Recent activity</h3>
-    <table><thead><tr><th>When</th><th>Source</th><th>Device</th><th>Browser / OS</th><th>Country</th><th>Referrer</th></tr></thead>
+    <table><thead><tr><th>When</th><th>Source</th><th>Device</th><th>Browser / OS</th><th>Location</th><th>Referrer</th></tr></thead>
       <tbody>${d.recent.length ? d.recent.map((r) => `<tr>
         <td title="${esc(new Date(r.ts).toLocaleString())}">${ago(r.ts)}</td>
         <td><span class="pill" style="background:${r.source === 'qr' ? 'var(--qr)' : 'var(--link)'}">${r.source === 'qr' ? 'QR scan' : 'Click'}</span></td>
-        <td>${esc(r.device)}</td><td>${esc(r.browser)} / ${esc(r.os)}</td><td>${esc(r.country || '—')}</td><td>${esc(r.referrer || '—')}</td>
+        <td>${esc(r.device)}</td><td>${esc(r.browser)} / ${esc(r.os)}</td><td>${esc([r.city, r.country].filter(Boolean).join(', ') || '—')}</td><td>${esc(r.referrer || '—')}</td>
       </tr>`).join('') : '<tr><td colspan="6" class="empty">No visits yet.</td></tr>'}</tbody></table>`;
 
   const refreshQr = () => {
     $('#qrImg').src = qrSrc(l.slug, { size: 512 });
-    $('#dlPng').href = qrSrc(l.slug, { download: 1 });
-    $('#dlSvg').href = qrSrc(l.slug, { format: 'svg', download: 1 });
+    $('#dlSvg').href = qrSrc(l.slug, { download: 1 });
   };
+  $('#dlPng').addEventListener('click', () => downloadPng(l.slug));
   ['#qrFg', '#qrBg', '#qrSize', '#qrEcc'].forEach((s) => $(s).addEventListener('input', refreshQr));
   refreshQr();
   drawChart(d.daily);
@@ -330,6 +330,27 @@ async function openDetail(slug, days = 30) {
   });
   el.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b.dataset.copy, b)));
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function downloadPng(slug) {
+  const size = Number($('#qrSize').value);
+  const svgText = await (await fetch(qrSrc(slug))).text();
+  const img = new Image();
+  img.src = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml' }));
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, 0, 0, size, size);
+  URL.revokeObjectURL(img.src);
+  c.toBlob((blob) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `naavcaptured-${slug}-qr.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, 'image/png');
 }
 
 function bars(rows) {

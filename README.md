@@ -13,7 +13,7 @@ Each link has two public URLs that go to the same destination:
 
 When you create a link, you can **choose your own `/word`** (with a live availability check) or **auto-generate** a random 6-character one.
 
-Each visit records the time, device type, browser, OS, referrer domain, and country (if your host or CDN sends a header such as Cloudflare's `CF-IPCountry`). IP addresses are not stored. Unique visitors come from a salted hash of IP + user agent that changes every day.
+Each visit records the time, device type, browser, OS, referrer domain, and the country and city that Cloudflare provides. IP addresses are not stored. Unique visitors come from a salted hash of IP + user agent that changes every day.
 
 ## Dashboard (`/admin`)
 
@@ -25,35 +25,64 @@ Each visit records the time, device type, browser, OS, referrer domain, and coun
 
 The dashboard and API use HTTP Basic auth (`ADMIN_USER` / `ADMIN_PASSWORD`).
 
-## Run locally
+## Deploy to Cloudflare
 
-Needs Node.js 22.13 or newer (it uses the built-in `node:sqlite`, so there are no native modules).
+This runs on **Cloudflare Workers** with a **D1** database. The free plan is enough. `naavcaptured.com` must be a zone in your Cloudflare account.
 
 ```bash
 npm install
-ADMIN_PASSWORD=change-me npm start
-# open http://localhost:3000/admin/
+npx wrangler login
+```
+
+Create the database, then copy the `database_id` it prints into `wrangler.jsonc`, replacing the `00000000-…` placeholder:
+
+```bash
+npx wrangler d1 create naavcaptured-links
+```
+
+Create the tables:
+
+```bash
+npm run db:migrate
+```
+
+Set the dashboard password, and a random salt for counting unique visitors:
+
+```bash
+npx wrangler secret put ADMIN_PASSWORD
+```
+
+```bash
+npx wrangler secret put VISITOR_SALT
+```
+
+Deploy:
+
+```bash
+npm run deploy
+```
+
+`wrangler.jsonc` already binds the Worker to the custom domain `links.naavcaptured.com`, so Cloudflare creates the DNS record and certificate on the first deploy. Then open **https://links.naavcaptured.com/admin/**. The username is `admin`; you can change it with `ADMIN_USER` in `wrangler.jsonc`.
+
+Optional: put Cloudflare Access (Zero Trust) in front of `/admin/*` and `/api/*` for a real login page. Basic auth still applies behind it.
+
+## Run locally
+
+```bash
+printf 'ADMIN_PASSWORD=secret\nVISITOR_SALT=dev\n' > .dev.vars
+npm run db:migrate:local
+npm run dev
+# open http://localhost:8787/admin/  (admin / secret)
 ```
 
 ## Configuration
 
-See `.env.example`:
+`vars` in `wrangler.jsonc`:
 
 | Variable | Default |
 | --- | --- |
 | `BASE_URL` | `https://links.naavcaptured.com` |
 | `ROOT_REDIRECT` (where `/` goes) | `https://naavcaptured.com` |
-| `ADMIN_USER` / `ADMIN_PASSWORD` | `admin` / *(required)* |
-| `VISITOR_SALT` | random per start (set it to keep unique-visitor counts stable) |
-| `DB_PATH` | `./data/links.db` |
-| `PORT` | `3000` |
+| `ADMIN_USER` | `admin` |
 
-## Deploy
-
-```bash
-docker build -t naavcaptured-links .
-docker run -d -p 3000:3000 -v links-data:/data \
-  -e ADMIN_PASSWORD=change-me -e VISITOR_SALT=some-long-random-string naavcaptured-links
-```
-
-Point a DNS record for `links.naavcaptured.com` at the server and put HTTPS in front of it (Caddy, nginx, Cloudflare, or a platform such as Railway, Fly.io or Render). The database is a single SQLite file, so keep `/data` on a persistent volume.
+Secrets: `ADMIN_PASSWORD` (required) and `VISITOR_SALT`.

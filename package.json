@@ -2,10 +2,12 @@
   "name": "naavcaptured-links",
   "version": "1.0.0",
   "description": "Link shortener + QR code generator with click/scan tracking for links.naavcaptured.com",
-  "main": "src/server.js",
+  "main": "src/worker.js",
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning src/server.js",
-    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply naavcaptured-links --remote",
+    "db:migrate:local": "wrangler d1 migrations apply naavcaptured-links --local"
   },
   "repository": {
     "type": "git",
@@ -18,10 +20,10 @@
   },
   "homepage": "https://github.com/BeyondScrumptiousDevelopment/LinkTrackerNC#readme",
   "dependencies": {
-    "express": "^5.3.0",
     "qrcode": "^1.5.4"
   },
-  "engines": {
-    "node": ">=22.13"
-  }
+  "devDependencies": {
+    "wrangler": "^4.173.0"
+  },
+  "type": "module"
 }

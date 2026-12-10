@@ -1,6 +1,6 @@
-'use strict';
+
 // Lightweight user-agent classification (no external dependency).
-function parseUA(ua = '') {
+export function parseUA(ua = '') {
   const s = ua.toLowerCase();
   let device = 'desktop';
   if (/bot|crawl|spider|slurp|facebookexternalhit|preview|curl|wget|python-requests/.test(s)) device = 'bot';
@@ -27,4 +27,4 @@ function parseUA(ua = '') {
 
   return { device, os, browser };
 }
-module.exports = { parseUA };
+
