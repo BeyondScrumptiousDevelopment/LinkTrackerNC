@@ -34,7 +34,7 @@ npm install
 npx wrangler login
 ```
 
-Create the database, then copy the `database_id` it prints into `wrangler.jsonc`, replacing the `00000000-…` placeholder:
+The D1 database is already created and its id is in `wrangler.jsonc`. For a fresh setup, create one and put its id there:
 
 ```bash
 npx wrangler d1 create naavcaptured-links

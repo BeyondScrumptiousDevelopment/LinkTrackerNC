@@ -15,8 +15,7 @@
     {
       "binding": "DB",
       "database_name": "naavcaptured-links",
-      // Replace with the id printed by: npx wrangler d1 create naavcaptured-links
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "8d116c00-6bcb-4882-bb2c-e12429731282",
       "migrations_dir": "migrations"
     }
   ],
