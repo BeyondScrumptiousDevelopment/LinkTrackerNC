@@ -8,7 +8,7 @@
   // Serve links.naavcaptured.com from this Worker (naavcaptured.com must be a zone in your Cloudflare account).
   "routes": [{ "pattern": "links.naavcaptured.com", "custom_domain": true }],
 
-  // The dashboard HTML lives in /public/admin; the Worker runs first so it can require a password.
+  // The dashboard HTML lives in /public/admin; the Worker runs first so it can route by domain.
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
 
   "d1_databases": [
@@ -23,7 +23,9 @@
   "vars": {
     "BASE_URL": "https://links.naavcaptured.com",
     "ROOT_REDIRECT": "https://naavcaptured.com",
-    "ADMIN_USER": "admin"
+    "ADMIN_USER": "admin",
+    // Hostname client domains CNAME to when using Cloudflare for SaaS (see README)
+    "SAAS_CNAME_TARGET": "customers.naavcaptured.com"
   }
   // Secrets (set with `npx wrangler secret put NAME`): ADMIN_PASSWORD, VISITOR_SALT
 }

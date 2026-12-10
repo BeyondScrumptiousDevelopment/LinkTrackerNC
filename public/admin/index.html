@@ -11,42 +11,49 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
-  header { display: flex; align-items: baseline; gap: 12px; padding: 20px 28px; border-bottom: 1px solid var(--line); background: var(--card); }
+  header { display: flex; align-items: center; gap: 18px; padding: 14px 28px; border-bottom: 1px solid var(--line); background: var(--card); flex-wrap: wrap; }
   header h1 { margin: 0; font-size: 20px; letter-spacing: .02em; }
-  header span { color: var(--muted); font-size: 13px; }
+  nav { display: flex; gap: 4px; flex: 1; }
+  nav button { background: transparent; color: var(--muted); border: 0; padding: 8px 12px; border-radius: 8px; }
+  nav button.on { background: #f0f0ec; color: var(--ink); }
+  .who { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
   main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; display: grid; gap: 20px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
   h2 { margin: 0 0 14px; font-size: 16px; }
   label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-  input[type=text], input[type=url], select { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+  input[type=text], input[type=password], select { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
   input:focus, select:focus { outline: 2px solid var(--link); outline-offset: -1px; }
   .row { display: grid; gap: 14px; grid-template-columns: 2fr 1fr; }
-  @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
-  button, .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
+  .row3 { display: grid; gap: 14px; grid-template-columns: 1fr 1fr 1fr auto; align-items: end; }
+  @media (max-width: 720px) { .row, .row3 { grid-template-columns: 1fr; } }
+  button, .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; white-space: nowrap; }
   button.ghost, .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
   button.danger { background: transparent; color: var(--danger); border-color: var(--line); }
+  button.small { font-size: 12px; padding: 4px 8px; }
   button:disabled { opacity: .5; cursor: default; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
   .seg button { border: 0; border-radius: 0; background: transparent; color: var(--ink); padding: 7px 12px; font-size: 13px; }
   .seg button.on { background: var(--ink); color: #fff; }
   .slug-field { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .slug-field select { width: auto; border: 0; border-right: 1px solid var(--line); border-radius: 0; color: var(--muted); background: #fafaf8; }
   .slug-field .prefix { padding: 9px 0 9px 11px; color: var(--muted); white-space: nowrap; }
-  .slug-field input { border: 0; padding-left: 2px; }
-  .slug-field input:focus { outline: none; }
+  .slug-field input { border: 0; padding-left: 4px; }
+  .slug-field input:focus, .slug-field select:focus { outline: none; }
   .hint { font-size: 12px; margin-top: 4px; min-height: 16px; color: var(--muted); }
   .hint.bad { color: var(--danger); } .hint.good { color: var(--ok); }
   .err { color: var(--danger); font-size: 14px; margin-top: 10px; min-height: 18px; }
   table { width: 100%; border-collapse: collapse; }
   th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
   th { font-size: 12px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
-  td.num { font-variant-numeric: tabular-nums; text-align: right; }
-  th.num { text-align: right; }
+  td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
   tr.clickable { cursor: pointer; } tr.clickable:hover td { background: #fafaf8; }
   .slug { font-weight: 600; } .dest { color: var(--muted); font-size: 13px; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
   .empty { color: var(--muted); text-align: center; padding: 30px; }
-  .copy { font-size: 12px; padding: 4px 8px; }
   .hidden { display: none !important; }
+  .filters { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .filters select { width: auto; }
+  .totals { margin-left: auto; font-size: 13px; color: var(--muted); }
   .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
   @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
@@ -69,77 +76,204 @@
   .breakdowns h3 { font-size: 13px; margin: 0 0 8px; color: var(--muted); font-weight: 500; }
   .legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
   #chart { width: 100%; height: 200px; display: block; }
-  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; }
-  .pill { font-size: 11px; padding: 2px 7px; border-radius: 99px; color: #fff; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; z-index: 10; }
+  .pill { font-size: 11px; padding: 2px 7px; border-radius: 99px; color: #fff; background: var(--muted); }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #f0f0ec; color: var(--ink); }
   .edit-row { display: flex; gap: 8px; margin-top: 8px; }
+  .login { max-width: 360px; margin: 12vh auto; }
+  .login h1 { font-size: 22px; margin: 0 0 4px; }
+  .login p { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  .login .card { display: grid; gap: 12px; }
+  dialog { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; max-width: 620px; width: calc(100% - 40px); }
+  dialog::backdrop { background: rgba(0,0,0,.3); }
+  dialog h3 { margin-top: 0; }
+  dialog ol { padding-left: 20px; } dialog li { margin-bottom: 8px; }
+  code { background: #f0f0ec; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .status-ok { color: var(--ok); } .status-bad { color: var(--danger); }
+  .actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
 </style>
 </head>
 <body>
-<header>
-  <h1>naavcaptured</h1><span>Link &amp; QR tracker · <span id="base"></span></span>
-</header>
 
-<main>
-  <!-- Create -->
-  <section class="card">
-    <h2>Create a tracked link</h2>
-    <form id="create">
-      <div class="row">
-        <div>
-          <label for="destination">Destination URL</label>
-          <input id="destination" type="text" placeholder="https://naavcaptured.com/portfolio" required>
-        </div>
-        <div>
-          <label for="title">Title (optional)</label>
-          <input id="title" type="text" placeholder="Wedding flyer, Instagram bio…">
-        </div>
-      </div>
-      <div style="margin-top:14px">
-        <label>Short link</label>
-        <div class="seg" role="tablist">
-          <button type="button" data-mode="custom" class="on">Choose my own /word</button>
-          <button type="button" data-mode="auto">Auto-generate</button>
-        </div>
-        <div class="slug-field">
-          <span class="prefix" id="prefix"></span>
-          <input id="slug" type="text" placeholder="your-word" autocomplete="off" spellcheck="false" maxlength="64">
-          <button type="button" class="ghost hidden" id="reroll" title="Generate another" style="border:0;border-left:1px solid var(--line);border-radius:0">↻</button>
-        </div>
-        <div class="hint" id="slugHint"></div>
-      </div>
-      <div style="margin-top:12px"><button type="submit">Create link + QR code</button></div>
-      <div class="err" id="createErr"></div>
-    </form>
-  </section>
+<!-- Login -->
+<div id="loginView" class="login hidden">
+  <h1>naavcaptured</h1>
+  <p>Sign in to manage your links &amp; QR codes.</p>
+  <form class="card" id="loginForm">
+    <div><label for="lu">Username</label><input id="lu" type="text" autocomplete="username" required></div>
+    <div><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required></div>
+    <button type="submit">Sign in</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
 
-  <!-- Detail -->
-  <section class="card hidden" id="detail"></section>
+<!-- App -->
+<div id="appView" class="hidden">
+  <header>
+    <h1>naavcaptured</h1>
+    <nav id="nav">
+      <button data-tab="links" class="on">Links</button>
+      <button data-tab="clients" class="admin-only">Clients</button>
+      <button data-tab="domains">Domains</button>
+      <button data-tab="users" class="admin-only">Logins</button>
+    </nav>
+    <div class="who">
+      <span id="whoName"></span>
+      <button class="ghost small" id="pwBtn">Change password</button>
+      <button class="ghost small" id="logoutBtn">Log out</button>
+    </div>
+  </header>
 
-  <!-- List -->
-  <section class="card">
-    <h2>Your links</h2>
-    <table>
-      <thead><tr>
-        <th>Link</th><th class="num"><span class="dot" style="background:var(--link)"></span>Clicks</th>
-        <th class="num"><span class="dot" style="background:var(--qr)"></span>QR scans</th>
-        <th class="num">Unique</th><th>Last activity</th><th></th>
-      </tr></thead>
-      <tbody id="list"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
-    </table>
-  </section>
-</main>
+  <main>
+    <!-- ===== Links tab ===== -->
+    <div data-panel="links" style="display:grid;gap:20px">
+      <section class="card" id="createCard">
+        <h2>Create a tracked link</h2>
+        <form id="create">
+          <div class="row">
+            <div><label for="destination">Destination URL</label>
+              <input id="destination" type="text" placeholder="https://example.com/page" required></div>
+            <div><label for="title">Title (optional)</label>
+              <input id="title" type="text" placeholder="Spring promo flyer, Instagram bio…"></div>
+          </div>
+          <div style="margin-top:14px">
+            <label>Short link</label>
+            <div class="seg">
+              <button type="button" data-mode="custom" class="on">Choose my own /word</button>
+              <button type="button" data-mode="auto">Auto-generate</button>
+            </div>
+            <div class="slug-field">
+              <select id="domainSel" title="Domain"></select>
+              <span class="prefix">/</span>
+              <input id="slug" type="text" placeholder="your-word" autocomplete="off" spellcheck="false" maxlength="64">
+              <button type="button" class="ghost hidden" id="reroll" title="Generate another" style="border:0;border-left:1px solid var(--line);border-radius:0">↻</button>
+            </div>
+            <div class="hint" id="slugHint"></div>
+          </div>
+          <div style="margin-top:12px"><button type="submit">Create link + QR code</button></div>
+          <div class="err" id="createErr"></div>
+        </form>
+      </section>
+      <section class="card hidden" id="noDomains">
+        <h2>No domains yet</h2>
+        <p style="color:var(--muted);margin:0">Your agency hasn't connected a domain to your account yet. Contact them to get set up.</p>
+      </section>
+
+      <section class="card hidden" id="detail"></section>
+
+      <section class="card">
+        <div class="filters">
+          <h2 style="margin:0 12px 0 0">Links</h2>
+          <select id="fClient" class="admin-only"></select>
+          <select id="fDomain"></select>
+          <span class="totals" id="listTotals"></span>
+        </div>
+        <table>
+          <thead><tr>
+            <th>Link</th><th class="admin-only">Client</th>
+            <th class="num"><span class="dot" style="background:var(--link)"></span>Clicks</th>
+            <th class="num"><span class="dot" style="background:var(--qr)"></span>QR scans</th>
+            <th class="num">Unique</th><th>Last activity</th><th></th>
+          </tr></thead>
+          <tbody id="list"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ===== Clients tab (admin) ===== -->
+    <div data-panel="clients" class="hidden" style="display:grid;gap:20px">
+      <section class="card">
+        <h2>Add a client</h2>
+        <form id="clientForm" style="display:flex;gap:10px">
+          <input id="clientName" type="text" placeholder="Client / business name" required>
+          <button type="submit">Add client</button>
+        </form>
+        <div class="err" id="clientErr"></div>
+      </section>
+      <section class="card">
+        <h2>Clients</h2>
+        <table>
+          <thead><tr><th>Client</th><th class="num">Domains</th><th class="num">Logins</th><th class="num">Links</th>
+            <th class="num">Clicks</th><th class="num">QR scans</th><th></th></tr></thead>
+          <tbody id="clientList"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ===== Domains tab ===== -->
+    <div data-panel="domains" class="hidden" style="display:grid;gap:20px">
+      <section class="card admin-only">
+        <h2>Add a domain</h2>
+        <form id="domainForm" class="row3">
+          <div><label>Hostname</label><input id="dHost" type="text" placeholder="go.clientbrand.com" required></div>
+          <div><label>Client</label><select id="dClient"></select></div>
+          <div><label>Homepage redirect (optional)</label><input id="dRoot" type="text" placeholder="https://clientbrand.com"></div>
+          <div><button type="submit">Add domain</button></div>
+        </form>
+        <div class="err" id="domainErr"></div>
+      </section>
+      <section class="card">
+        <h2>Domains</h2>
+        <table>
+          <thead><tr><th>Domain</th><th class="admin-only">Client</th><th class="num">Links</th><th>Connection</th><th></th></tr></thead>
+          <tbody id="domainList"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ===== Users tab (admin) ===== -->
+    <div data-panel="users" class="hidden" style="display:grid;gap:20px">
+      <section class="card">
+        <h2>Create a login</h2>
+        <form id="userForm" class="row3" style="grid-template-columns:1fr 1fr 1fr 1fr auto">
+          <div><label>Username</label><input id="uName" type="text" autocomplete="off" required></div>
+          <div><label>Password (min 8)</label><input id="uPass" type="text" autocomplete="off" required minlength="8"></div>
+          <div><label>Role</label><select id="uRole"><option value="client">Client</option><option value="admin">Agency admin</option></select></div>
+          <div id="uClientWrap"><label>Client</label><select id="uClient"></select></div>
+          <div><button type="submit">Create</button></div>
+        </form>
+        <div class="err" id="userErr"></div>
+      </section>
+      <section class="card">
+        <h2>Logins</h2>
+        <table>
+          <thead><tr><th>Username</th><th>Role</th><th>Client</th><th>Created</th><th></th></tr></thead>
+          <tbody id="userList"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="pwDialog">
+  <h3>Change password</h3>
+  <form id="pwForm" style="display:grid;gap:10px">
+    <div><label>Current password</label><input type="password" id="pwCur" required autocomplete="current-password"></div>
+    <div><label>New password (min 8)</label><input type="password" id="pwNew" required minlength="8" autocomplete="new-password"></div>
+    <div class="err" id="pwErr"></div>
+    <div class="actions"><button type="button" class="ghost" onclick="pwDialog.close()">Cancel</button><button type="submit">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="setupDialog"><div id="setupBody"></div>
+  <div class="actions" style="margin-top:14px"><button class="ghost" onclick="setupDialog.close()">Close</button></div>
+</dialog>
+
 <div class="tip hidden" id="tip"></div>
 
 <script>
 const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const api = async (path, opts = {}) => {
   const res = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...opts });
   if (res.status === 204) return null;
   const body = await res.json().catch(() => ({}));
+  if (res.status === 401 && path !== '/login') { showLogin(); throw new Error('Signed out'); }
   if (!res.ok) throw new Error(body.error || res.statusText);
   return body;
 };
+const post = (path, data, method = 'POST') => api(path, { method, body: JSON.stringify(data) });
 const ago = (iso) => {
   if (!iso) return '—';
   const s = (Date.now() - Date.parse(iso)) / 1000;
@@ -154,94 +288,179 @@ const copy = async (text, btn) => {
   const t = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = t), 1200);
 };
 
-let BASE = '';
+let ME = null;          // { user, client, domains, primary_host }
+let CLIENTS = [];
 let mode = 'custom';
-let current = null;
+const isAdmin = () => ME && ME.user.role === 'admin';
 
-// ---------- slug mode ----------
+// ---------- auth ----------
+function showLogin() {
+  $('#appView').classList.add('hidden');
+  $('#loginView').classList.remove('hidden');
+  $('#lu').focus();
+}
+$('#loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#loginErr').textContent = '';
+  try {
+    await post('/login', { username: $('#lu').value, password: $('#lp').value });
+    $('#lp').value = '';
+    await boot();
+  } catch (err) { $('#loginErr').textContent = err.message; }
+});
+$('#logoutBtn').addEventListener('click', async () => { await post('/logout', {}); location.reload(); });
+$('#pwBtn').addEventListener('click', () => { $('#pwErr').textContent = ''; $('#pwForm').reset(); pwDialog.showModal(); });
+$('#pwForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await post('/me/password', { current: $('#pwCur').value, password: $('#pwNew').value });
+    alert('Password changed. Please sign in again.'); location.reload();
+  } catch (err) { $('#pwErr').textContent = err.message; }
+});
+
+// ---------- tabs ----------
+$$('#nav button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+function showTab(tab) {
+  $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+  $$('[data-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== tab));
+  ({ links: loadList, clients: loadClients, domains: loadDomains, users: loadUsers })[tab]();
+}
+
+// ---------- boot ----------
+async function boot() {
+  ME = await api('/me');
+  $('#loginView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+  $('#whoName').textContent = ME.user.username + (ME.client ? ` · ${ME.client.name}` : isAdmin() ? ' · Agency admin' : '');
+  $$('.admin-only').forEach((el) => el.classList.toggle('hidden', !isAdmin()));
+  $('#pwBtn').classList.toggle('hidden', !!ME.user.builtin);
+  if (isAdmin()) CLIENTS = await api('/clients');
+  fillDomainSelects();
+  fillClientSelects();
+  const hasDomains = ME.domains.length > 0;
+  $('#createCard').classList.toggle('hidden', !hasDomains);
+  $('#noDomains').classList.toggle('hidden', hasDomains);
+  showTab('links');
+  setMode('custom');
+}
+
+function fillDomainSelects() {
+  const opts = ME.domains.map((d) => `<option value="${d.id}">${esc(d.hostname)}</option>`).join('');
+  const primary = ME.domains.find((d) => d.hostname === ME.primary_host);
+  $('#domainSel').innerHTML = opts;
+  if (primary) $('#domainSel').value = primary.id;
+  $('#fDomain').innerHTML = '<option value="">All domains</option>' + opts;
+}
+function fillClientSelects() {
+  const opts = CLIENTS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $('#fClient').innerHTML = '<option value="">All clients</option><option value="agency">Agency (no client)</option>' + opts;
+  $('#dClient').innerHTML = '<option value="">Agency (no client)</option>' + opts;
+  $('#uClient').innerHTML = opts || '<option value="">Add a client first</option>';
+}
+
+// ---------- create link ----------
 const slugInput = $('#slug'), hint = $('#slugHint');
-document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+$$('.seg button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
 async function setMode(m) {
   mode = m;
-  document.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
+  $$('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
   $('#reroll').classList.toggle('hidden', m !== 'auto');
   slugInput.readOnly = m === 'auto';
-  if (m === 'auto') { await reroll(); } else { slugInput.value = ''; hint.textContent = 'Pick a memorable word, e.g. portfolio, weddings, insta.'; hint.className = 'hint'; slugInput.focus(); }
+  if (!ME.domains.length) return;
+  if (m === 'auto') await reroll();
+  else { slugInput.value = ''; hint.textContent = 'Pick a memorable word, e.g. menu, promo, insta.'; hint.className = 'hint'; }
 }
 async function reroll() {
-  const { slug } = await api('/random-slug');
+  const { slug } = await api('/random-slug?domain_id=' + $('#domainSel').value);
   slugInput.value = slug;
   hint.textContent = 'Randomly generated. Click ↻ for another.'; hint.className = 'hint';
 }
 $('#reroll').addEventListener('click', reroll);
+$('#domainSel').addEventListener('change', () => (mode === 'auto' ? reroll() : checkSlug()));
 
 let checkTimer;
-slugInput.addEventListener('input', () => {
+function checkSlug() {
   if (mode !== 'custom') return;
-  slugInput.value = slugInput.value.replace(/\s+/g, '-').replace(/^\/+/, '');
   clearTimeout(checkTimer);
   const v = slugInput.value.trim();
   if (!v) { hint.textContent = ''; return; }
+  const domainId = $('#domainSel').value;
+  const host = $('#domainSel').selectedOptions[0]?.textContent;
   checkTimer = setTimeout(async () => {
-    const r = await api('/slug-available/' + encodeURIComponent(v));
+    const r = await api(`/slug-available?domain_id=${domainId}&slug=${encodeURIComponent(v)}`);
     if (slugInput.value.trim() !== v) return;
-    hint.textContent = r.available ? `✓ ${BASE}/${v} is available` : `✕ ${r.reason}`;
+    hint.textContent = r.available ? `✓ ${host}/${v} is available` : `✕ ${r.reason}`;
     hint.className = 'hint ' + (r.available ? 'good' : 'bad');
   }, 250);
+}
+slugInput.addEventListener('input', () => {
+  if (mode !== 'custom') return;
+  slugInput.value = slugInput.value.replace(/\s+/g, '-').replace(/^\/+/, '');
+  checkSlug();
 });
 
-// ---------- create ----------
 $('#create').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('#createErr').textContent = '';
   try {
-    const link = await api('/links', { method: 'POST', body: JSON.stringify({
-      destination: $('#destination').value, title: $('#title').value, slug: slugInput.value.trim(),
-    }) });
-    e.target.reset();
+    const link = await post('/links', {
+      domain_id: Number($('#domainSel').value), destination: $('#destination').value,
+      title: $('#title').value, slug: slugInput.value.trim(),
+    });
+    $('#destination').value = ''; $('#title').value = '';
     await setMode(mode);
     await loadList();
-    openDetail(link.slug);
+    openDetail(link.id);
   } catch (err) { $('#createErr').textContent = err.message; }
 });
 
-// ---------- list ----------
+// ---------- link list ----------
+$('#fClient').addEventListener('change', loadList);
+$('#fDomain').addEventListener('change', loadList);
 async function loadList() {
-  const links = await api('/links');
+  const q = new URLSearchParams();
+  if (isAdmin() && $('#fClient').value) q.set('client_id', $('#fClient').value);
+  if ($('#fDomain').value) q.set('domain_id', $('#fDomain').value);
+  const links = await api('/links?' + q);
   const tb = $('#list');
-  if (!links.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">No links yet. Create your first one above.</td></tr>'; return; }
+  const clicks = links.reduce((a, l) => a + l.clicks, 0), scans = links.reduce((a, l) => a + l.scans, 0);
+  $('#listTotals').textContent = `${links.length} links · ${clicks} clicks · ${scans} QR scans`;
+  if (!links.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">No links yet.</td></tr>'; return; }
+  const multiDomain = ME.domains.length > 1;
   tb.innerHTML = links.map((l) => `
-    <tr class="clickable" data-slug="${esc(l.slug)}">
-      <td><div class="slug">/${esc(l.slug)} ${l.title ? `<span style="font-weight:400;color:var(--muted)">· ${esc(l.title)}</span>` : ''}</div>
+    <tr class="clickable" data-id="${l.id}">
+      <td><div class="slug">${multiDomain ? `<span style="font-weight:400;color:var(--muted)">${esc(l.hostname)}</span>` : ''}/${esc(l.slug)}
+            ${l.title ? `<span style="font-weight:400;color:var(--muted)">· ${esc(l.title)}</span>` : ''}</div>
           <div class="dest">→ ${esc(l.destination)}</div></td>
+      ${isAdmin() ? `<td>${l.client_name ? `<span class="tag">${esc(l.client_name)}</span>` : '<span style="color:var(--muted)">Agency</span>'}</td>` : ''}
       <td class="num">${l.clicks}</td><td class="num">${l.scans}</td><td class="num">${l.unique_visitors}</td>
       <td>${ago(l.last_event)}</td>
-      <td><button class="ghost copy" data-copy="${esc(l.short_url)}">Copy link</button></td>
+      <td><button class="ghost small" data-copy="${esc(l.short_url)}">Copy link</button></td>
     </tr>`).join('');
 }
 $('#list').addEventListener('click', (e) => {
   const c = e.target.closest('[data-copy]');
   if (c) { e.stopPropagation(); return copy(c.dataset.copy, c); }
-  const tr = e.target.closest('tr[data-slug]');
-  if (tr) openDetail(tr.dataset.slug);
+  const tr = e.target.closest('tr[data-id]');
+  if (tr) openDetail(Number(tr.dataset.id));
 });
 
-// ---------- detail ----------
-function qrSrc(slug, extra = {}) {
+// ---------- link detail ----------
+function qrSrc(id, extra = {}) {
   const q = new URLSearchParams({ size: $('#qrSize')?.value || 1024, fg: ($('#qrFg')?.value || '#000000').slice(1), bg: ($('#qrBg')?.value || '#ffffff').slice(1), ecc: $('#qrEcc')?.value || 'M', ...extra });
-  return `/api/links/${encodeURIComponent(slug)}/qr.svg?${q}`;
+  return `/api/links/${id}/qr.svg?${q}`;
 }
 
-async function openDetail(slug, days = 30) {
-  const d = await api(`/links/${encodeURIComponent(slug)}/stats?days=${days}`);
-  current = d;
+async function openDetail(id, days = 30) {
+  const d = await api(`/links/${id}/stats?days=${days}`);
   const el = $('#detail');
   el.classList.remove('hidden');
   const l = d.link, t = d.totals;
   el.innerHTML = `
     <div class="detail-head">
       <div>
-        <h2 style="margin-bottom:4px">/${esc(l.slug)} ${l.title ? `· <span style="font-weight:400">${esc(l.title)}</span>` : ''}</h2>
+        <h2 style="margin-bottom:4px"><span style="font-weight:400;color:var(--muted)">${esc(l.hostname)}</span>/${esc(l.slug)} ${l.title ? `· <span style="font-weight:400">${esc(l.title)}</span>` : ''}
+          ${isAdmin() && l.client_name ? `<span class="tag">${esc(l.client_name)}</span>` : ''}</h2>
         <div class="dest" style="max-width:none">→ <a href="${esc(l.destination)}" target="_blank" rel="noopener">${esc(l.destination)}</a></div>
         <div class="edit-row hidden" id="editRow">
           <input type="text" id="editDest" value="${esc(l.destination)}">
@@ -277,7 +496,7 @@ async function openDetail(slug, days = 30) {
         </div>
       </div>
       <div class="qr-box">
-        <div class="qr-preview"><img id="qrImg" alt="QR code for /${esc(l.slug)}"></div>
+        <div class="qr-preview"><img id="qrImg" alt="QR code"></div>
         <div class="qr-opts">
           <div><label>Foreground</label><input type="color" id="qrFg" value="#000000"></div>
           <div><label>Background</label><input type="color" id="qrBg" value="#ffffff"></div>
@@ -301,40 +520,39 @@ async function openDetail(slug, days = 30) {
       <tbody>${d.recent.length ? d.recent.map((r) => `<tr>
         <td title="${esc(new Date(r.ts).toLocaleString())}">${ago(r.ts)}</td>
         <td><span class="pill" style="background:${r.source === 'qr' ? 'var(--qr)' : 'var(--link)'}">${r.source === 'qr' ? 'QR scan' : 'Click'}</span></td>
-        <td>${esc(r.device)}</td><td>${esc(r.browser)} / ${esc(r.os)}</td><td>${esc([r.city, r.country].filter(Boolean).join(', ') || '—')}</td><td>${esc(r.referrer || '—')}</td>
+        <td>${esc(r.device)}</td><td>${esc(r.browser)} / ${esc(r.os)}</td>
+        <td>${esc([r.city, r.country].filter(Boolean).join(', ') || '—')}</td><td>${esc(r.referrer || '—')}</td>
       </tr>`).join('') : '<tr><td colspan="6" class="empty">No visits yet.</td></tr>'}</tbody></table>`;
 
   const refreshQr = () => {
-    $('#qrImg').src = qrSrc(l.slug, { size: 512 });
-    $('#dlSvg').href = qrSrc(l.slug, { download: 1 });
+    $('#qrImg').src = qrSrc(l.id, { size: 512 });
+    $('#dlSvg').href = qrSrc(l.id, { download: 1 });
   };
-  $('#dlPng').addEventListener('click', () => downloadPng(l.slug));
   ['#qrFg', '#qrBg', '#qrSize', '#qrEcc'].forEach((s) => $(s).addEventListener('input', refreshQr));
   refreshQr();
+  $('#dlPng').addEventListener('click', () => downloadPng(l));
   drawChart(d.daily);
 
-  $('#range').addEventListener('change', (e) => openDetail(l.slug, Number(e.target.value)));
+  $('#range').addEventListener('change', (e) => openDetail(l.id, Number(e.target.value)));
   $('#closeBtn').addEventListener('click', () => el.classList.add('hidden'));
   $('#delBtn').addEventListener('click', async () => {
-    if (!confirm(`Delete /${l.slug} and all its tracking data? Printed QR codes will stop working.`)) return;
-    await api('/links/' + encodeURIComponent(l.slug), { method: 'DELETE' });
+    if (!confirm(`Delete ${l.hostname}/${l.slug} and all its tracking data? Printed QR codes will stop working.`)) return;
+    await api('/links/' + l.id, { method: 'DELETE' });
     el.classList.add('hidden'); loadList();
   });
   $('#editBtn').addEventListener('click', () => $('#editRow').classList.remove('hidden'));
   $('#cancelEdit').addEventListener('click', () => $('#editRow').classList.add('hidden'));
   $('#saveDest').addEventListener('click', async () => {
-    try {
-      await api('/links/' + encodeURIComponent(l.slug), { method: 'PATCH', body: JSON.stringify({ destination: $('#editDest').value }) });
-      await loadList(); openDetail(l.slug, days);
-    } catch (err) { alert(err.message); }
+    try { await post('/links/' + l.id, { destination: $('#editDest').value }, 'PATCH'); await loadList(); openDetail(l.id, days); }
+    catch (err) { alert(err.message); }
   });
   el.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b.dataset.copy, b)));
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-async function downloadPng(slug) {
+async function downloadPng(l) {
   const size = Number($('#qrSize').value);
-  const svgText = await (await fetch(qrSrc(slug))).text();
+  const svgText = await (await fetch(qrSrc(l.id))).text();
   const img = new Image();
   img.src = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml' }));
   await img.decode();
@@ -347,7 +565,7 @@ async function downloadPng(slug) {
   c.toBlob((blob) => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `naavcaptured-${slug}-qr.png`;
+    a.download = `${l.hostname}-${l.slug}-qr.png`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }, 'image/png');
@@ -385,7 +603,7 @@ function drawChart(daily) {
   const tip = $('#tip');
   svg.onmousemove = (e) => {
     const g = e.target.closest('g[data-i]');
-    if (!g) return (tip.classList.add('hidden'));
+    if (!g) return tip.classList.add('hidden');
     const d = daily[g.dataset.i];
     tip.innerHTML = `${d.day}<br>Clicks: ${d.clicks} · Scans: ${d.scans}`;
     tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px';
@@ -394,15 +612,169 @@ function drawChart(daily) {
   svg.onmouseleave = () => tip.classList.add('hidden');
 }
 
-// ---------- init ----------
-(async () => {
-  const cfg = await api('/config');
-  BASE = cfg.base_url;
-  $('#base').textContent = BASE.replace(/^https?:\/\//, '');
-  $('#prefix').textContent = BASE.replace(/^https?:\/\//, '') + '/';
-  setMode('custom');
-  loadList();
-})();
+// ---------- clients ----------
+async function refreshClients() { CLIENTS = await api('/clients'); fillClientSelects(); }
+async function loadClients() {
+  await refreshClients();
+  $('#clientList').innerHTML = CLIENTS.length ? CLIENTS.map((c) => `
+    <tr><td><b>${esc(c.name)}</b></td><td class="num">${c.domains}</td><td class="num">${c.users}</td><td class="num">${c.links}</td>
+      <td class="num">${c.clicks}</td><td class="num">${c.scans}</td>
+      <td><div class="actions">
+        <button class="ghost small" data-view="${c.id}">View links</button>
+        <button class="ghost small" data-rename="${c.id}">Rename</button>
+        <button class="danger small" data-del="${c.id}">Delete</button></div></td></tr>`).join('')
+    : '<tr><td colspan="7" class="empty">No clients yet.</td></tr>';
+}
+$('#clientForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('#clientErr').textContent = '';
+  try { await post('/clients', { name: $('#clientName').value }); $('#clientName').value = ''; loadClients(); }
+  catch (err) { $('#clientErr').textContent = err.message; }
+});
+$('#clientList').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  try {
+    if (b.dataset.view) { showTab('links'); $('#fClient').value = b.dataset.view; return loadList(); }
+    if (b.dataset.rename) {
+      const c = CLIENTS.find((x) => x.id == b.dataset.rename);
+      const name = prompt('New name', c.name); if (!name) return;
+      await post('/clients/' + c.id, { name }, 'PATCH');
+    }
+    if (b.dataset.del) {
+      if (!confirm('Delete this client?')) return;
+      await api('/clients/' + b.dataset.del, { method: 'DELETE' });
+    }
+    loadClients();
+  } catch (err) { alert(err.message); }
+});
+
+// ---------- domains ----------
+let DOMAINS = [];
+async function loadDomains() {
+  DOMAINS = await api('/domains');
+  const clientOpts = (sel) => '<option value="">Agency (no client)</option>' + CLIENTS.map((c) => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  $('#domainList').innerHTML = DOMAINS.length ? DOMAINS.map((d) => `
+    <tr data-id="${d.id}">
+      <td><b>${esc(d.hostname)}</b> ${d.primary ? '<span class="tag">primary</span>' : ''}
+        ${d.root_redirect ? `<div class="dest">homepage → ${esc(d.root_redirect)}</div>` : ''}</td>
+      ${isAdmin() ? `<td><select data-client="${d.id}" style="width:auto">${clientOpts(d.client_id)}</select></td>` : ''}
+      <td class="num">${d.links}</td>
+      <td><span class="conn" data-host="${esc(d.hostname)}">—</span></td>
+      <td><div class="actions">
+        <button class="ghost small" data-check="${d.id}">Check</button>
+        ${isAdmin() ? `<button class="ghost small" data-setup="${d.id}">Setup steps</button>
+        <button class="ghost small" data-home="${d.id}">Homepage</button>
+        ${d.primary ? '' : `<button class="danger small" data-del="${d.id}">Remove</button>`}` : ''}
+      </div></td></tr>`).join('')
+    : '<tr><td colspan="5" class="empty">No domains yet.</td></tr>';
+  $$('#domainList [data-check]').forEach((b) => b.click());
+}
+async function checkDomain(host, el) {
+  el.textContent = 'checking…'; el.className = 'conn';
+  try {
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(`https://${host}/health`, { signal: ctrl.signal, cache: 'no-store' });
+    const j = await r.json();
+    if (j.app === 'linktracker') { el.textContent = '● Connected'; el.className = 'conn status-ok'; return; }
+    throw 0;
+  } catch { el.textContent = '● Not connected yet'; el.className = 'conn status-bad'; }
+}
+$('#domainForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('#domainErr').textContent = '';
+  try {
+    const r = await post('/domains', { hostname: $('#dHost').value, client_id: $('#dClient').value || null, root_redirect: $('#dRoot').value });
+    e.target.reset();
+    ME = await api('/me'); fillDomainSelects();
+    await loadDomains();
+    const d = DOMAINS.find((x) => x.hostname === r.hostname); if (d) showSetup(d);
+  } catch (err) { $('#domainErr').textContent = err.message; }
+});
+$('#domainList').addEventListener('change', async (e) => {
+  const s = e.target.closest('[data-client]'); if (!s) return;
+  try { await post('/domains/' + s.dataset.client, { client_id: s.value || null }, 'PATCH'); }
+  catch (err) { alert(err.message); loadDomains(); }
+});
+$('#domainList').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = DOMAINS.find((x) => x.id == (b.dataset.check || b.dataset.setup || b.dataset.home || b.dataset.del));
+  try {
+    if (b.dataset.check) return checkDomain(d.hostname, b.closest('tr').querySelector('.conn'));
+    if (b.dataset.setup) return showSetup(d);
+    if (b.dataset.home) {
+      const v = prompt(`Where should https://${d.hostname}/ (no word) go? Leave empty for none.`, d.root_redirect || '');
+      if (v === null) return;
+      await post('/domains/' + d.id, { root_redirect: v }, 'PATCH');
+    }
+    if (b.dataset.del) {
+      if (!confirm(`Remove ${d.hostname}?`)) return;
+      await api('/domains/' + d.id, { method: 'DELETE' });
+      ME = await api('/me'); fillDomainSelects();
+    }
+    loadDomains();
+  } catch (err) { alert(err.message); }
+});
+function showSetup(d) {
+  const h = esc(d.hostname);
+  $('#setupBody').innerHTML = `
+    <h3>Connect ${h}</h3>
+    <p style="color:var(--muted);margin-top:0">${h} is saved. Now point it at this app using <b>one</b> of these options, then click <b>Check</b>.</p>
+    <h4>Option A: the domain is in your Cloudflare account</h4>
+    <ol>
+      <li>Cloudflare dashboard → <b>Workers &amp; Pages</b> → <b>linktrackernc</b> → <b>Settings</b> → <b>Domains &amp; Routes</b> → <b>Add</b> → <b>Custom domain</b>.</li>
+      <li>Enter <code>${h}</code> and save. Cloudflare creates the DNS record and certificate.</li>
+    </ol>
+    <h4>Option B: the client keeps their own DNS (Cloudflare for SaaS)</h4>
+    <ol>
+      <li>One-time agency setup: see “Client domains via CNAME” in the README.</li>
+      <li>Cloudflare dashboard → your <b>naavcaptured.com</b> zone → <b>SSL/TLS</b> → <b>Custom Hostnames</b> → <b>Add Custom Hostname</b> → <code>${h}</code>.</li>
+      <li>Send your client the DNS records to add at their DNS provider:
+        <ul><li><code>CNAME</code> &nbsp; <code>${h}</code> → <code>${esc(ME.cname_target || 'customers.naavcaptured.com')}</code></li>
+        <li>plus the TXT verification record(s) Cloudflare shows for this hostname (if any).</li></ul></li>
+      <li>Wait until the hostname shows <b>Active</b> in Cloudflare (usually a few minutes).</li>
+    </ol>`;
+  setupDialog.showModal();
+}
+
+// ---------- users ----------
+$('#uRole').addEventListener('change', () => $('#uClientWrap').classList.toggle('hidden', $('#uRole').value !== 'client'));
+async function loadUsers() {
+  await refreshClients();
+  const users = await api('/users');
+  $('#userList').innerHTML = `
+    <tr><td><b>${esc(ME.user.builtin ? ME.user.username : 'admin')}</b> <span class="tag">built-in</span></td><td>Agency admin</td><td>—</td><td>—</td>
+      <td style="color:var(--muted);font-size:13px;text-align:right">Password = ADMIN_PASSWORD secret</td></tr>` +
+    users.map((u) => `
+    <tr><td><b>${esc(u.username)}</b></td><td>${u.role === 'admin' ? 'Agency admin' : 'Client'}</td>
+      <td>${esc(u.client_name || '—')}</td><td>${new Date(u.created_at).toLocaleDateString()}</td>
+      <td><div class="actions"><button class="ghost small" data-reset="${u.id}">Reset password</button>
+        <button class="danger small" data-del="${u.id}" data-name="${esc(u.username)}">Delete</button></div></td></tr>`).join('');
+}
+$('#userForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('#userErr').textContent = '';
+  try {
+    await post('/users', { username: $('#uName').value, password: $('#uPass').value, role: $('#uRole').value, client_id: $('#uClient').value || null });
+    alert(`Login created.\n\nSend your client:\nSign in at: ${location.origin}/admin/\nUsername: ${$('#uName').value}\nPassword: ${$('#uPass').value}`);
+    e.target.reset(); $('#uClientWrap').classList.remove('hidden');
+    loadUsers();
+  } catch (err) { $('#userErr').textContent = err.message; }
+});
+$('#userList').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  try {
+    if (b.dataset.reset) {
+      const pw = prompt('New password (min 8 characters)'); if (!pw) return;
+      await post('/users/' + b.dataset.reset, { password: pw }, 'PATCH');
+      alert('Password reset. They will need to sign in again.');
+    }
+    if (b.dataset.del) {
+      if (!confirm(`Delete login "${b.dataset.name}"?`)) return;
+      await api('/users/' + b.dataset.del, { method: 'DELETE' });
+    }
+    loadUsers();
+  } catch (err) { alert(err.message); }
+});
+
+// ---------- start ----------
+boot().catch(() => {});
 </script>
 </body>
 </html>
