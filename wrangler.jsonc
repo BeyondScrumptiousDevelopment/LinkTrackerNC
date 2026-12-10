@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "naavcaptured-links",
+  "name": "linktrackernc",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
