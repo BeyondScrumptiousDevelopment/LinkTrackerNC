@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>naavcaptured · Links</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --card: #fff; --ink: #141414; --muted: #6b6b6b; --line: #e4e4e0;
+    --link: #2f6fde; --qr: #d9822b; --danger: #c43d3d; --ok: #2e8b57; --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 20px 28px; border-bottom: 1px solid var(--line); background: var(--card); }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: .02em; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; display: grid; gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  h2 { margin: 0 0 14px; font-size: 16px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  input[type=text], input[type=url], select { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+  input:focus, select:focus { outline: 2px solid var(--link); outline-offset: -1px; }
+  .row { display: grid; gap: 14px; grid-template-columns: 2fr 1fr; }
+  @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+  button, .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
+  button.ghost, .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  button.danger { background: transparent; color: var(--danger); border-color: var(--line); }
+  button:disabled { opacity: .5; cursor: default; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
+  .seg button { border: 0; border-radius: 0; background: transparent; color: var(--ink); padding: 7px 12px; font-size: 13px; }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .slug-field { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .slug-field .prefix { padding: 9px 0 9px 11px; color: var(--muted); white-space: nowrap; }
+  .slug-field input { border: 0; padding-left: 2px; }
+  .slug-field input:focus { outline: none; }
+  .hint { font-size: 12px; margin-top: 4px; min-height: 16px; color: var(--muted); }
+  .hint.bad { color: var(--danger); } .hint.good { color: var(--ok); }
+  .err { color: var(--danger); font-size: 14px; margin-top: 10px; min-height: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  th.num { text-align: right; }
+  tr.clickable { cursor: pointer; } tr.clickable:hover td { background: #fafaf8; }
+  .slug { font-weight: 600; } .dest { color: var(--muted); font-size: 13px; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .empty { color: var(--muted); text-align: center; padding: 30px; }
+  .copy { font-size: 12px; padding: 4px 8px; }
+  .hidden { display: none !important; }
+  .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .kpi .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kpi .l { font-size: 12px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  .qr-box { display: grid; gap: 12px; }
+  .qr-preview { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; place-items: center; }
+  .qr-preview img { width: 220px; height: 220px; image-rendering: pixelated; }
+  .qr-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qr-opts input[type=color] { width: 100%; height: 38px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: #fff; }
+  .bars { display: grid; gap: 6px; }
+  .bar { display: grid; grid-template-columns: 110px 1fr 40px; gap: 8px; align-items: center; font-size: 13px; }
+  .bar .track { background: #efefeb; border-radius: 4px; height: 8px; overflow: hidden; }
+  .bar .fill { background: var(--ink); height: 100%; }
+  .bar .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .breakdowns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+  .breakdowns h3 { font-size: 13px; margin: 0 0 8px; color: var(--muted); font-weight: 500; }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  #chart { width: 100%; height: 200px; display: block; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; }
+  .pill { font-size: 11px; padding: 2px 7px; border-radius: 99px; color: #fff; }
+  .edit-row { display: flex; gap: 8px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>naavcaptured</h1><span>Link &amp; QR tracker · <span id="base"></span></span>
+</header>
+
+<main>
+  <!-- Create -->
+  <section class="card">
+    <h2>Create a tracked link</h2>
+    <form id="create">
+      <div class="row">
+        <div>
+          <label for="destination">Destination URL</label>
+          <input id="destination" type="text" placeholder="https://naavcaptured.com/portfolio" required>
+        </div>
+        <div>
+          <label for="title">Title (optional)</label>
+          <input id="title" type="text" placeholder="Wedding flyer, Instagram bio…">
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <label>Short link</label>
+        <div class="seg" role="tablist">
+          <button type="button" data-mode="custom" class="on">Choose my own /word</button>
+          <button type="button" data-mode="auto">Auto-generate</button>
+        </div>
+        <div class="slug-field">
+          <span class="prefix" id="prefix"></span>
+          <input id="slug" type="text" placeholder="your-word" autocomplete="off" spellcheck="false" maxlength="64">
+          <button type="button" class="ghost hidden" id="reroll" title="Generate another" style="border:0;border-left:1px solid var(--line);border-radius:0">↻</button>
+        </div>
+        <div class="hint" id="slugHint"></div>
+      </div>
+      <div style="margin-top:12px"><button type="submit">Create link + QR code</button></div>
+      <div class="err" id="createErr"></div>
+    </form>
+  </section>
+
+  <!-- Detail -->
+  <section class="card hidden" id="detail"></section>
+
+  <!-- List -->
+  <section class="card">
+    <h2>Your links</h2>
+    <table>
+      <thead><tr>
+        <th>Link</th><th class="num"><span class="dot" style="background:var(--link)"></span>Clicks</th>
+        <th class="num"><span class="dot" style="background:var(--qr)"></span>QR scans</th>
+        <th class="num">Unique</th><th>Last activity</th><th></th>
+      </tr></thead>
+      <tbody id="list"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+    </table>
+  </section>
+</main>
+<div class="tip hidden" id="tip"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const api = async (path, opts = {}) => {
+  const res = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+  if (res.status === 204) return null;
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || res.statusText);
+  return body;
+};
+const ago = (iso) => {
+  if (!iso) return '—';
+  const s = (Date.now() - Date.parse(iso)) / 1000;
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s / 60) + 'm ago';
+  if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+  if (s < 86400 * 30) return Math.floor(s / 86400) + 'd ago';
+  return new Date(iso).toLocaleDateString();
+};
+const copy = async (text, btn) => {
+  await navigator.clipboard.writeText(text);
+  const t = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = t), 1200);
+};
+
+let BASE = '';
+let mode = 'custom';
+let current = null;
+
+// ---------- slug mode ----------
+const slugInput = $('#slug'), hint = $('#slugHint');
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+async function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
+  $('#reroll').classList.toggle('hidden', m !== 'auto');
+  slugInput.readOnly = m === 'auto';
+  if (m === 'auto') { await reroll(); } else { slugInput.value = ''; hint.textContent = 'Pick a memorable word, e.g. portfolio, weddings, insta.'; hint.className = 'hint'; slugInput.focus(); }
+}
+async function reroll() {
+  const { slug } = await api('/random-slug');
+  slugInput.value = slug;
+  hint.textContent = 'Randomly generated. Click ↻ for another.'; hint.className = 'hint';
+}
+$('#reroll').addEventListener('click', reroll);
+
+let checkTimer;
+slugInput.addEventListener('input', () => {
+  if (mode !== 'custom') return;
+  slugInput.value = slugInput.value.replace(/\s+/g, '-').replace(/^\/+/, '');
+  clearTimeout(checkTimer);
+  const v = slugInput.value.trim();
+  if (!v) { hint.textContent = ''; return; }
+  checkTimer = setTimeout(async () => {
+    const r = await api('/slug-available/' + encodeURIComponent(v));
+    if (slugInput.value.trim() !== v) return;
+    hint.textContent = r.available ? `✓ ${BASE}/${v} is available` : `✕ ${r.reason}`;
+    hint.className = 'hint ' + (r.available ? 'good' : 'bad');
+  }, 250);
+});
+
+// ---------- create ----------
+$('#create').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#createErr').textContent = '';
+  try {
+    const link = await api('/links', { method: 'POST', body: JSON.stringify({
+      destination: $('#destination').value, title: $('#title').value, slug: slugInput.value.trim(),
+    }) });
+    e.target.reset();
+    await setMode(mode);
+    await loadList();
+    openDetail(link.slug);
+  } catch (err) { $('#createErr').textContent = err.message; }
+});
+
+// ---------- list ----------
+async function loadList() {
+  const links = await api('/links');
+  const tb = $('#list');
+  if (!links.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">No links yet. Create your first one above.</td></tr>'; return; }
+  tb.innerHTML = links.map((l) => `
+    <tr class="clickable" data-slug="${esc(l.slug)}">
+      <td><div class="slug">/${esc(l.slug)} ${l.title ? `<span style="font-weight:400;color:var(--muted)">· ${esc(l.title)}</span>` : ''}</div>
+          <div class="dest">→ ${esc(l.destination)}</div></td>
+      <td class="num">${l.clicks}</td><td class="num">${l.scans}</td><td class="num">${l.unique_visitors}</td>
+      <td>${ago(l.last_event)}</td>
+      <td><button class="ghost copy" data-copy="${esc(l.short_url)}">Copy link</button></td>
+    </tr>`).join('');
+}
+$('#list').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { e.stopPropagation(); return copy(c.dataset.copy, c); }
+  const tr = e.target.closest('tr[data-slug]');
+  if (tr) openDetail(tr.dataset.slug);
+});
+
+// ---------- detail ----------
+function qrSrc(slug, extra = {}) {
+  const q = new URLSearchParams({ size: $('#qrSize')?.value || 1024, fg: ($('#qrFg')?.value || '#000000').slice(1), bg: ($('#qrBg')?.value || '#ffffff').slice(1), ecc: $('#qrEcc')?.value || 'M', ...extra });
+  return `/api/links/${encodeURIComponent(slug)}/qr.${extra.format || 'png'}?${q}`;
+}
+
+async function openDetail(slug, days = 30) {
+  const d = await api(`/links/${encodeURIComponent(slug)}/stats?days=${days}`);
+  current = d;
+  const el = $('#detail');
+  el.classList.remove('hidden');
+  const l = d.link, t = d.totals;
+  el.innerHTML = `
+    <div class="detail-head">
+      <div>
+        <h2 style="margin-bottom:4px">/${esc(l.slug)} ${l.title ? `· <span style="font-weight:400">${esc(l.title)}</span>` : ''}</h2>
+        <div class="dest" style="max-width:none">→ <a href="${esc(l.destination)}" target="_blank" rel="noopener">${esc(l.destination)}</a></div>
+        <div class="edit-row hidden" id="editRow">
+          <input type="text" id="editDest" value="${esc(l.destination)}">
+          <button id="saveDest">Save</button><button class="ghost" id="cancelEdit">Cancel</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="range" style="width:auto">
+          ${[7, 30, 90, 365].map((n) => `<option value="${n}" ${n === days ? 'selected' : ''}>Last ${n} days</option>`).join('')}
+        </select>
+        <button class="ghost" id="editBtn">Edit destination</button>
+        <button class="danger" id="delBtn">Delete</button>
+        <button class="ghost" id="closeBtn">✕</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v">${t.clicks + t.scans}</div><div class="l">Total visits</div></div>
+      <div class="kpi"><div class="v" style="color:var(--link)">${t.clicks}</div><div class="l">Link clicks</div></div>
+      <div class="kpi"><div class="v" style="color:var(--qr)">${t.scans}</div><div class="l">QR scans</div></div>
+      <div class="kpi"><div class="v">${t.unique_visitors}</div><div class="l">Unique visitors (daily)</div></div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div class="legend"><span><span class="dot" style="background:var(--link)"></span>Link clicks</span><span><span class="dot" style="background:var(--qr)"></span>QR scans</span></div>
+        <svg id="chart"></svg>
+        <div style="margin-top:14px;display:grid;gap:8px">
+          <div><label>Short link (for sharing, tracked as click)</label>
+            <div style="display:flex;gap:8px"><input type="text" readonly value="${esc(l.short_url)}"><button class="ghost" data-copy="${esc(l.short_url)}">Copy</button></div></div>
+          <div><label>QR code target (tracked as scan)</label>
+            <div style="display:flex;gap:8px"><input type="text" readonly value="${esc(l.qr_url)}"><button class="ghost" data-copy="${esc(l.qr_url)}">Copy</button></div></div>
+        </div>
+      </div>
+      <div class="qr-box">
+        <div class="qr-preview"><img id="qrImg" alt="QR code for /${esc(l.slug)}"></div>
+        <div class="qr-opts">
+          <div><label>Foreground</label><input type="color" id="qrFg" value="#000000"></div>
+          <div><label>Background</label><input type="color" id="qrBg" value="#ffffff"></div>
+          <div><label>Size (px)</label><select id="qrSize"><option>512</option><option selected>1024</option><option>2048</option></select></div>
+          <div><label>Error correction</label><select id="qrEcc"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <a class="btn" id="dlPng">Download PNG</a>
+          <a class="btn ghost" id="dlSvg">Download SVG</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="breakdowns">
+      ${[['Devices', d.devices], ['Browsers', d.browsers], ['Operating systems', d.os], ['Countries', d.countries], ['Referrers', d.referrers]]
+        .map(([h, rows]) => `<div><h3>${h}</h3>${bars(rows)}</div>`).join('')}
+    </div>
+
+    <h3 style="font-size:13px;color:var(--muted);font-weight:500;margin:24px 0 6px">Recent activity</h3>
+    <table><thead><tr><th>When</th><th>Source</th><th>Device</th><th>Browser / OS</th><th>Country</th><th>Referrer</th></tr></thead>
+      <tbody>${d.recent.length ? d.recent.map((r) => `<tr>
+        <td title="${esc(new Date(r.ts).toLocaleString())}">${ago(r.ts)}</td>
+        <td><span class="pill" style="background:${r.source === 'qr' ? 'var(--qr)' : 'var(--link)'}">${r.source === 'qr' ? 'QR scan' : 'Click'}</span></td>
+        <td>${esc(r.device)}</td><td>${esc(r.browser)} / ${esc(r.os)}</td><td>${esc(r.country || '—')}</td><td>${esc(r.referrer || '—')}</td>
+      </tr>`).join('') : '<tr><td colspan="6" class="empty">No visits yet.</td></tr>'}</tbody></table>`;
+
+  const refreshQr = () => {
+    $('#qrImg').src = qrSrc(l.slug, { size: 512 });
+    $('#dlPng').href = qrSrc(l.slug, { download: 1 });
+    $('#dlSvg').href = qrSrc(l.slug, { format: 'svg', download: 1 });
+  };
+  ['#qrFg', '#qrBg', '#qrSize', '#qrEcc'].forEach((s) => $(s).addEventListener('input', refreshQr));
+  refreshQr();
+  drawChart(d.daily);
+
+  $('#range').addEventListener('change', (e) => openDetail(l.slug, Number(e.target.value)));
+  $('#closeBtn').addEventListener('click', () => el.classList.add('hidden'));
+  $('#delBtn').addEventListener('click', async () => {
+    if (!confirm(`Delete /${l.slug} and all its tracking data? Printed QR codes will stop working.`)) return;
+    await api('/links/' + encodeURIComponent(l.slug), { method: 'DELETE' });
+    el.classList.add('hidden'); loadList();
+  });
+  $('#editBtn').addEventListener('click', () => $('#editRow').classList.remove('hidden'));
+  $('#cancelEdit').addEventListener('click', () => $('#editRow').classList.add('hidden'));
+  $('#saveDest').addEventListener('click', async () => {
+    try {
+      await api('/links/' + encodeURIComponent(l.slug), { method: 'PATCH', body: JSON.stringify({ destination: $('#editDest').value }) });
+      await loadList(); openDetail(l.slug, days);
+    } catch (err) { alert(err.message); }
+  });
+  el.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b.dataset.copy, b)));
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function bars(rows) {
+  if (!rows.length) return '<div style="color:var(--muted);font-size:13px">No data yet</div>';
+  const max = Math.max(...rows.map((r) => r.count));
+  return `<div class="bars">${rows.map((r) => `
+    <div class="bar"><span title="${esc(r.label)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.label)}</span>
+      <div class="track"><div class="fill" style="width:${(r.count / max) * 100}%"></div></div><span class="n">${r.count}</span></div>`).join('')}</div>`;
+}
+
+function drawChart(daily) {
+  const svg = $('#chart');
+  const W = svg.clientWidth || 600, H = 200, P = { l: 30, r: 8, t: 10, b: 22 };
+  const max = Math.max(1, ...daily.map((d) => d.clicks + d.scans));
+  const bw = (W - P.l - P.r) / daily.length;
+  const y = (v) => H - P.b - (v / max) * (H - P.t - P.b);
+  const step = Math.max(1, Math.ceil(daily.length / 7));
+  let out = `<line x1="${P.l}" x2="${W - P.r}" y1="${H - P.b}" y2="${H - P.b}" stroke="#ddd"/>`;
+  out += `<text x="${P.l - 6}" y="${y(max) + 4}" font-size="11" fill="#888" text-anchor="end">${max}</text>`;
+  out += `<text x="${P.l - 6}" y="${H - P.b}" font-size="11" fill="#888" text-anchor="end">0</text>`;
+  daily.forEach((d, i) => {
+    const x = P.l + i * bw + bw * 0.15, w = Math.max(1, bw * 0.7);
+    const hc = (H - P.b) - y(d.clicks), hs = (H - P.b) - y(d.scans);
+    out += `<g data-i="${i}"><rect x="${P.l + i * bw}" y="${P.t}" width="${bw}" height="${H - P.t - P.b}" fill="transparent"/>`;
+    if (d.clicks) out += `<rect x="${x}" y="${H - P.b - hc}" width="${w}" height="${hc}" fill="var(--link)" rx="1.5"/>`;
+    if (d.scans) out += `<rect x="${x}" y="${H - P.b - hc - hs}" width="${w}" height="${hs}" fill="var(--qr)" rx="1.5"/>`;
+    out += `</g>`;
+    if (i % step === 0) out += `<text x="${P.l + i * bw + bw / 2}" y="${H - 6}" font-size="11" fill="#888" text-anchor="middle">${d.day.slice(5)}</text>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = out;
+  const tip = $('#tip');
+  svg.onmousemove = (e) => {
+    const g = e.target.closest('g[data-i]');
+    if (!g) return (tip.classList.add('hidden'));
+    const d = daily[g.dataset.i];
+    tip.innerHTML = `${d.day}<br>Clicks: ${d.clicks} · Scans: ${d.scans}`;
+    tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px';
+    tip.classList.remove('hidden');
+  };
+  svg.onmouseleave = () => tip.classList.add('hidden');
+}
+
+// ---------- init ----------
+(async () => {
+  const cfg = await api('/config');
+  BASE = cfg.base_url;
+  $('#base').textContent = BASE.replace(/^https?:\/\//, '');
+  $('#prefix').textContent = BASE.replace(/^https?:\/\//, '') + '/';
+  setMode('custom');
+  loadList();
+})();
+</script>
+</body>
+</html>

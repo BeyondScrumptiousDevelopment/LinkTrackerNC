@@ -1,0 +1,27 @@
+{
+  "name": "naavcaptured-links",
+  "version": "1.0.0",
+  "description": "Link shortener + QR code generator with click/scan tracking for links.naavcaptured.com",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BeyondScrumptiousDevelopment/LinkTrackerNC.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BeyondScrumptiousDevelopment/LinkTrackerNC/issues"
+  },
+  "homepage": "https://github.com/BeyondScrumptiousDevelopment/LinkTrackerNC#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
